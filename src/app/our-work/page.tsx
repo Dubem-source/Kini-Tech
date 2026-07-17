@@ -35,6 +35,25 @@ const PAGE_CONTENT = {
       "Projects crafted for strong visual identity, fast performance, and business growth.",
     projects: [
       {
+        title: "Gowrld Website",
+        category: "Business Platform",
+        summary:
+          "A scalable Business Brand website with clear service funnels, CRM-ready forms, and consistent mobile UX.",
+        result: "80% longer sales average session time",
+        image: "/images/Gowrld.png",
+        link: "https://gowrld.vercel.app/",
+      },
+
+      {
+        title: "g360 Digital Waitlist",
+        category: "Waitlist",
+        summary:
+          "A Campus waitlist Where stiudent can get registered before we realease the app to public.",
+        result: "",
+        image: "/images/g360.png",
+        link: "https://waitlist-omega-orpin.vercel.app/",
+      },
+      {
         title: "Ember-and-Ash (Demo) Restaurant Website",
         category: "Restaurant Website",
         summary:

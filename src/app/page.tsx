@@ -11,13 +11,11 @@ export default function HomePage() {
   const pathname = usePathname();
 
   const desktopLinkClass = (href: string) =>
-    `relative inline-flex pb-1 transition-colors after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-orange-500 after:transition-transform after:duration-200 hover:text-orange-400 hover:after:scale-x-100 ${
-      pathname === href ? "text-orange-500" : ""
+    `relative inline-flex pb-1 transition-colors after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-orange-500 after:transition-transform after:duration-200 hover:text-orange-400 hover:after:scale-x-100 ${pathname === href ? "text-orange-500" : ""
     }`;
 
   const mobileLinkClass = (href: string) =>
-    `block w-full rounded-md border border-transparent px-3 py-3 transition-colors hover:border-white/15 hover:bg-white/5 hover:text-orange-500 ${
-      pathname === href ? "text-orange-500" : ""
+    `block w-full rounded-md border border-transparent px-3 py-3 transition-colors hover:border-white/15 hover:bg-white/5 hover:text-orange-500 ${pathname === href ? "text-orange-500" : ""
     }`;
 
   useEffect(() => {
@@ -175,9 +173,8 @@ export default function HomePage() {
 
           <div
             id="mobileMenu"
-            className={`mt-4 rounded bg-white text-black p-4 md:hidden ${
-              mobileMenuOpen ? "block" : "hidden"
-            }`}
+            className={`mt-4 rounded bg-white text-black p-4 md:hidden ${mobileMenuOpen ? "block" : "hidden"
+              }`}
           >
             <ul className="flex flex-col gap-2 text-sm">
               <li>
@@ -583,8 +580,8 @@ export default function HomePage() {
                 <article className="overflow-hidden rounded-3xl border border-white/35 bg-[#e8e8ea] text-black">
                   <div className="h-85 overflow-hidden p-3 sm:h-105 lg:h-120">
                     <iframe
-                      src="https://dubem-source.github.io/Taskflow/"
-                      title="TaskFlow Dashboard Live Preview"
+                      src="https://waitlist-omega-orpin.vercel.app/"
+                      title="g360 Digital Waitlist Live Preview"
                       className="h-full min-h-full w-full rounded-2xl border border-black/10 bg-white"
                       loading="lazy"
                       referrerPolicy="no-referrer"
@@ -593,14 +590,13 @@ export default function HomePage() {
                   </div>
                   <div className="border-t border-black/10 bg-white p-6">
                     <h3 className="font-serif text-3xl font-semibold text-black">
-                      TaskFlow Dashboard
+                      g360 Digital Waitlist
                     </h3>
                     <p className="mt-3 text-lg leading-8 text-black/75">
-                      A productivity web app for managing tasks, priorities, and
-                      team workflows in one place.
+                      A Campus waitlist Where stiudent can get registered before we realease the app to public.
                     </p>
                     <a
-                      href="https://dubem-source.github.io/Taskflow/"
+                      href="https://waitlist-omega-orpin.vercel.app/"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mt-4 inline-block rounded-full border border-black/30 px-5 py-2 text-sm font-semibold text-black transition hover:bg-black hover:text-white"
@@ -615,8 +611,8 @@ export default function HomePage() {
                 <article className="overflow-hidden rounded-3xl border border-white/35 bg-[#e8e8ea] text-black">
                   <div className="h-85 overflow-hidden p-3 sm:h-105 lg:h-120">
                     <iframe
-                      src="https://megacious-business-center.vercel.app/"
-                      title="Megacious Store Live Preview"
+                      src="https://gowrld.vercel.app/"
+                      title="Gowrld Live Preview"
                       className="h-full min-h-full w-full rounded-2xl border border-black/10 bg-white"
                       loading="lazy"
                       referrerPolicy="no-referrer"
@@ -625,16 +621,13 @@ export default function HomePage() {
                   </div>
                   <div className="border-t border-black/10 bg-white p-6">
                     <h3 className="font-serif text-3xl font-semibold text-black">
-                      Megacious Store
+                      Gowrld
                     </h3>
                     <p className="mt-3 text-lg leading-8 text-black/75">
-                      A Business storefront for Variety of products Ranging from
-                      fashion,foot-wears,Clothing,Food-stuff products......And
-                      so on.Click the Open live Project for better viewing
-                      Experience.
+                      A Portfolio Branding website for Gowrld
                     </p>
                     <a
-                      href="https://megacious-business-center.vercel.app/"
+                      href="https://gowrld.vercel.app/"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mt-4 inline-block rounded-full border border-black/30 px-5 py-2 text-sm font-semibold text-black transition hover:bg-black hover:text-white"
