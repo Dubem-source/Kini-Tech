@@ -18,32 +18,18 @@ export default function TopNav() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<SectionKey>("home");
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isHeaderHidden, setIsHeaderHidden] = useState(false);
   const pathname = usePathname();
   const { scrollY } = useScroll();
 
   const isHome = pathname === "/";
 
   useMotionValueEvent(scrollY, "change", (latest) => {
-    const previous = scrollY.getPrevious() ?? 0;
     setIsScrolled(latest > 40);
-
-    if (mobileMenuOpen) {
-      setIsHeaderHidden(false);
-      return;
-    }
-
-    if (latest > 200 && latest > previous) {
-      setIsHeaderHidden(true);
-    } else {
-      setIsHeaderHidden(false);
-    }
   });
 
   useEffect(() => {
     if (mobileMenuOpen) {
       document.body.style.overflow = "hidden";
-      setIsHeaderHidden(false);
     } else {
       document.body.style.overflow = "";
     }
@@ -123,11 +109,11 @@ export default function TopNav() {
     href: string;
     section?: SectionKey;
   }> = [
-    { label: "Home", href: "/", section: "home" },
-    { label: "About", href: isHome ? "#about" : "/#about", section: "about" },
-    { label: "Our work", href: isHome ? "#work" : "/#work", section: "work" },
-    { label: "Contact Us", href: "/contact" },
-  ];
+      { label: "Home", href: "/", section: "home" },
+      { label: "About", href: isHome ? "#about" : "/#about", section: "about" },
+      { label: "Our work", href: isHome ? "#work" : "/#work", section: "work" },
+      { label: "Contact Us", href: "/contact" },
+    ];
 
   const isLinkActive = (link: { href: string; section?: SectionKey }) => {
     if (isHome && link.section) {
@@ -164,13 +150,10 @@ export default function TopNav() {
 
   return (
     <>
-      <motion.header
-        initial={false}
-        animate={{ y: isHeaderHidden ? "-110%" : "0%" }}
-        transition={{ duration: 0.4, ease: EASE }}
-        className={`sticky top-0 z-50 w-full border-b border-neutral-100 transition-colors duration-300 ${
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 w-full border-b border-neutral-100 transition-colors duration-300 ${
           isScrolled
-            ? "bg-white/80 backdrop-blur-md shadow-[0_2px_16px_rgba(0,0,0,0.04)]"
+            ? "bg-white/85 backdrop-blur-md shadow-[0_2px_16px_rgba(0,0,0,0.04)]"
             : "bg-white"
         }`}
       >
@@ -193,11 +176,10 @@ export default function TopNav() {
                         : () => setMobileMenuOpen(false)
                     }
                     aria-current={active ? "page" : undefined}
-                    className={`relative py-1 text-sm font-medium transition-colors after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-full after:origin-left after:bg-[#FF6B00] after:transition-transform after:duration-200 ${
-                      active
-                        ? "text-[#FF6B00] font-semibold after:scale-x-100"
-                        : "text-neutral-800 hover:text-[#FF6B00] after:scale-x-0 hover:after:scale-x-100"
-                    }`}
+                    className={`relative py-1 text-sm font-medium transition-colors after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-full after:origin-left after:bg-[#FF6B00] after:transition-transform after:duration-200 ${active
+                      ? "text-[#FF6B00] font-semibold after:scale-x-100"
+                      : "text-neutral-800 hover:text-[#FF6B00] after:scale-x-0 hover:after:scale-x-100"
+                      }`}
                   >
                     {link.label}
                   </Link>
@@ -242,7 +224,8 @@ export default function TopNav() {
             </button>
           </div>
         </div>
-      </motion.header>
+      </header>
+      <div className="h-16 md:h-[72px] w-full shrink-0" aria-hidden="true" />
 
       {/* Full-Screen Mobile Navigation Overlay with Radial Reveal */}
       <AnimatePresence>
@@ -307,11 +290,10 @@ export default function TopNav() {
                           : () => setMobileMenuOpen(false)
                       }
                       aria-current={active ? "page" : undefined}
-                      className={`relative inline-block px-4 py-1.5 text-2xl font-semibold tracking-tight transition-colors ${
-                        active
-                          ? "text-[#FF6B00]"
-                          : "text-neutral-800 hover:text-[#FF6B00]"
-                      }`}
+                      className={`relative inline-block px-4 py-1.5 text-2xl font-semibold tracking-tight transition-colors ${active
+                        ? "text-[#FF6B00]"
+                        : "text-neutral-800 hover:text-[#FF6B00]"
+                        }`}
                     >
                       {link.label}
                       {active && (
