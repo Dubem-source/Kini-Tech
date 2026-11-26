@@ -5,7 +5,7 @@ const siteUrl = (
 ).replace(/\/$/, "");
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["/", "/about", "/our-work", "/pricing", "/contact"];
+  const routes = ["/", "/our-work", "/contact"];
 
   return routes.map((route) => ({
     url: `${siteUrl}${route}`,
