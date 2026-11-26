@@ -143,7 +143,7 @@ export default function AboutSection() {
                     Full-Stack Developer
                   </p>
                   <p className="mt-0.5 text-[11px] text-neutral-500">
-                    FUTO &bull; 200 Level
+                    CodeWithDubem
                   </p>
                 </div>
               </div>
